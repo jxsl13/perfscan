@@ -66,7 +66,7 @@ func TestPS6131GeneratedHarnessCompilesAndExecutes(t *testing.T) {
 		t.Fatal(err)
 	}
 	dir := t.TempDir()
-	for name, data := range map[string][]byte{"go.mod": []byte("module cross\ngo 1.26\nrequire github.com/jxsl13/perfscan v0.0.0\nreplace github.com/jxsl13/perfscan => " + filepath.ToSlash(root) + "\n"), "source.go": []byte(fixture), crossover.HarnessFile: generated} {
+	for name, data := range map[string][]byte{"go.mod": []byte("module cross\ngo 1.26.11\nrequire github.com/jxsl13/perfscan v0.0.0\nreplace github.com/jxsl13/perfscan => " + filepath.ToSlash(root) + "\n"), "source.go": []byte(fixture), crossover.HarnessFile: generated} {
 		if err := os.WriteFile(filepath.Join(dir, name), data, 0600); err != nil {
 			t.Fatal(err)
 		}
