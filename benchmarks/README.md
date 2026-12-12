@@ -115,6 +115,25 @@ Rules without a pair, and why:
   Synthetic/MIXED source tests prove detector obligations, not measured gain or
   observed activation-positive provenance. This non-autofix rule is intentionally
   not added to the autofix-only benchmark exemption allowlist.
+- **PS6142** (unpinned FMA addend exactness advisory): the check guards
+  bit-for-bit reproducibility of loop-carried two-product float updates across
+  Go releases and architectures; it claims no speedup. Which product the
+  compiler fuses depends on the toolchain and target, so a portable Before/After
+  timing pair would measure nothing the finding is about.
+  [Owner issue 837](https://github.com/jxsl13/perfscan/issues/837) reports that
+  pinning the incumbent arm64 contraction with math.FMA was performance-neutral
+  (median ratios 0.9959x to 0.9982x); these are attributed owner observations,
+  not locally reproduced results. Validate object code and golden digests on
+  every supported architecture instead.
+- **PS6143** (toolchain-scoped NaN quieting advisory): whether the quieting is
+  redundant depends on how the active Go release lowers the reference oracle on
+  the target architecture, so a portable Go Before/After pair would time two
+  kernels that differ only in semantics, not the toolchain-conditional property
+  the finding is about.
+  [Owner issue 836](https://github.com/jxsl13/perfscan/issues/836) reports a
+  release-tagged Go 1.27 ARM64 NEON kernel at 1.518x (2,048 elements) down to a
+  neutral memory-bound control; these are attributed owner observations on an
+  assembly kernel, not locally reproduced results.
 - **PS6005–PS6059, PS6062–PS6079, PS6084, PS6104, and PS6112–PS6114** (accelerator and campaign verification advisories): their
   remedies require real device traces, independent processes, exact workload
   identities, topology/parity evidence, or project-specific kernels. A toy Go
