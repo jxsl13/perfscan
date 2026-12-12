@@ -12871,9 +12871,63 @@ func ps6080IfFallbackAlwaysSupports(
 	if !ok {
 		return false
 	}
+	if loop := ps6080LoopValidationGuard(pass, conditional, block, parents); loop != nil {
+		// Every iteration either rejects or falls through to the next one, so
+		// the accepted set reaches the statement after the loop (#1021).
+		var after ast.Stmt = loop
+		if labeled, ok := parents[loop].(*ast.LabeledStmt); ok {
+			after = labeled
+		}
+		block, ok = parents[after].(*ast.BlockStmt)
+		if !ok {
+			return false
+		}
+		index := slices.Index(block.List, after)
+		return index >= 0 && index+2 == len(block.List) &&
+			ps6080StatementAlwaysSupports(pass, function, block.List[index+1])
+	}
 	index := slices.Index(block.List, ast.Stmt(conditional))
 	return index >= 0 && index+2 == len(block.List) &&
 		ps6080StatementAlwaysSupports(pass, function, block.List[index+1])
+}
+
+// ps6080LoopValidationGuard returns the enclosing loop when conditional is a
+// per-element validation guard: the sole statement of a finite loop body, with
+// no else branch and a terminating body that cannot break, continue or jump.
+// Such a loop accepts exactly the guard's fall-through set on every element.
+func ps6080LoopValidationGuard(
+	pass *analysis.Pass,
+	conditional *ast.IfStmt,
+	block *ast.BlockStmt,
+	parents map[ast.Node]ast.Node,
+) ast.Stmt {
+	if conditional.Else != nil || conditional.Init != nil || len(block.List) != 1 || block.List[0] != conditional {
+		return nil
+	}
+	if !ps6080StatementsTerminate(pass, conditional.Body.List) {
+		return nil
+	}
+	branches := false
+	ast.Inspect(conditional.Body, func(node ast.Node) bool {
+		if _, ok := node.(*ast.BranchStmt); ok {
+			branches = true
+		}
+		return !branches
+	})
+	if branches {
+		return nil
+	}
+	switch loop := parents[block].(type) {
+	case *ast.RangeStmt:
+		if loop.Body == block {
+			return loop
+		}
+	case *ast.ForStmt:
+		if loop.Body == block && loop.Cond != nil {
+			return loop
+		}
+	}
+	return nil
 }
 
 func ps6080IfContinuationOutcomes(
