@@ -200,6 +200,13 @@ Rules without a pair, and why:
   [owner issue 858](https://github.com/jxsl13/perfscan/issues/858) and
   [owner issue 860](https://github.com/jxsl13/perfscan/issues/860) record the
   Apple M2 Pro evidence as attributed owner observations.
+- **PS6162** (output-invariant nested reduction advisory): the owner evidence
+  is negative (the hoisted form did not clear its gate), and whether hoisting
+  pays depends on the amortization across the actual output count, scratch
+  residency and producer cost of the real boundary; a toy pair would claim a
+  win the check deliberately does not promise.
+  [Owner issue 862](https://github.com/jxsl13/perfscan/issues/862) records the
+  Apple M2 Pro campaigns as attributed owner observations.
 - **PS6005–PS6059, PS6062–PS6079, PS6084, PS6104, and PS6112–PS6114** (accelerator and campaign verification advisories): their
   remedies require real device traces, independent processes, exact workload
   identities, topology/parity evidence, or project-specific kernels. A toy Go

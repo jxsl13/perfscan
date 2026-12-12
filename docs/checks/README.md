@@ -9,7 +9,7 @@ Every check has a stable PS-prefixed ID and a fix level:
 reporting and fixing: `perfscan -fix` applies exactly the reported
 checks' fixes.
 
-**452 checks total** — **265 with a bit-identical auto-fix**, 187 advisory. By fix level: **246 L1** (idiomatic), **124 L2** (structured), **82 L3** (aggressive).
+**453 checks total** — **265 with a bit-identical auto-fix**, 188 advisory. By fix level: **246 L1** (idiomatic), **124 L2** (structured), **83 L3** (aggressive).
 
 | ID | Category | Level | Auto-fix | Title |
 |----|----------|-------|----------|-------|
@@ -464,4 +464,5 @@ checks' fixes.
 | [PS6159](PS6159.md) | verify | L3 |  | every GPU lane computes a full output vector that only lane 0 writes |
 | [PS6160](PS6160.md) | verify | L3 |  | two GPU kernels hand per-group partials through device memory |
 | [PS6161](PS6161.md) | verify | L3 |  | a GPU kernel re-reads the same read-only device elements after a barrier |
+| [PS6162](PS6162.md) | verify | L3 |  | a pure input-only reduction is recomputed inside an output loop |
 | [PS7001](PS7001.md) | offload | L3 |  | a serial-K GPU reduction kernel (one thread per row, no SIMD-group reduction) leaves lanes idle at M=1 |
