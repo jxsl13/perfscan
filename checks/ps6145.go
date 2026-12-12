@@ -31,7 +31,7 @@ hot data. Screen the full-byte table with alternating fresh-process benchmarks
 and keep the nibble form when it wins. There is no automatic fix.`,
 		Before: `lo := signs[b&0x0f]
 hi := signs[b>>4]`,
-		After: `pair := signs256[b] // both halves, one contiguous load`,
+		After:       `pair := signs256[b] // both halves, one contiguous load`,
 		MeasuredWin: "Owner issue #806 reports Apple M2 Pro / Go 1.26.6 IQ2_S K=4096 fused row-dot medians of 973.9 ns/op with a 16x4 nibble table versus 909.3 ns/op with a 256x8 direct-byte table (1.071x), both zero-allocation. These are attributed owner observations on an ARM64 kernel, not locally reproduced measurements. https://github.com/jxsl13/perfscan/issues/806",
 	},
 	Analyzer: &analysis.Analyzer{Name: "PS6145", Doc: "split-nibble double lookups of one 16-entry table", Run: runPS6145},

@@ -156,6 +156,13 @@ Rules without a pair, and why:
   leaf; a portable Go micro-benchmark would not reproduce that boundary.
   [Owner issue 813](https://github.com/jxsl13/perfscan/issues/813) records the
   Apple M2 Pro measurements as attributed owner observations.
+- **PS6148 and PS6149** (scalar 2-bit plane and affine-nibble row-dot
+  advisories): the remedy is a fused architecture-specific assembly leaf behind
+  a dispatch gate; a portable Go Before/After pair cannot express it.
+  [Owner issue 818](https://github.com/jxsl13/perfscan/issues/818) and
+  [owner issue 819](https://github.com/jxsl13/perfscan/issues/819) record Apple
+  M2 Pro fused-leaf measurements as attributed owner observations, not locally
+  reproduced results.
 - **PS6005–PS6059, PS6062–PS6079, PS6084, PS6104, and PS6112–PS6114** (accelerator and campaign verification advisories): their
   remedies require real device traces, independent processes, exact workload
   identities, topology/parity evidence, or project-specific kernels. A toy Go

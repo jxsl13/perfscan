@@ -9,7 +9,7 @@ Every check has a stable PS-prefixed ID and a fix level:
 reporting and fixing: `perfscan -fix` applies exactly the reported
 checks' fixes.
 
-**438 checks total** — **265 with a bit-identical auto-fix**, 173 advisory. By fix level: **246 L1** (idiomatic), **124 L2** (structured), **68 L3** (aggressive).
+**440 checks total** — **265 with a bit-identical auto-fix**, 175 advisory. By fix level: **246 L1** (idiomatic), **124 L2** (structured), **70 L3** (aggressive).
 
 | ID | Category | Level | Auto-fix | Title |
 |----|----------|-------|----------|-------|
@@ -450,4 +450,6 @@ checks' fixes.
 | [PS6145](PS6145.md) | verify | L3 |  | one packed byte is split into nibbles to index the same 16-entry table twice |
 | [PS6146](PS6146.md) | verify | L3 |  | a nested loop expands every bit of a packed byte into a separate lane |
 | [PS6147](PS6147.md) | verify | L3 |  | one packed byte is re-split into subfields to assemble several table offsets |
+| [PS6148](PS6148.md) | verify | L3 |  | a row dot decodes interleaved 2-bit planes in scalar code |
+| [PS6149](PS6149.md) | verify | L3 |  | a row dot decodes affine 4-bit weights in scalar code |
 | [PS7001](PS7001.md) | offload | L3 |  | a serial-K GPU reduction kernel (one thread per row, no SIMD-group reduction) leaves lanes idle at M=1 |
