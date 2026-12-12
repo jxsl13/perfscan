@@ -184,6 +184,14 @@ Rules without a pair, and why:
   [Owner issue 841](https://github.com/jxsl13/perfscan/issues/841) and
   [owner issue 842](https://github.com/jxsl13/perfscan/issues/842) record Apple
   M2 Pro measurements as attributed owner observations.
+- **PS6156, PS6157 and PS6158** (GPU shader advisories): offline shader
+  artifacts, unroll directives and int8 activation staging change native GPU
+  code or its packaging and are measured on the device (cold start, GPU
+  timestamps, backend capability tier); no portable Go micro-benchmark can
+  represent them. [Owner issue 863](https://github.com/jxsl13/perfscan/issues/863),
+  [owner issue 852](https://github.com/jxsl13/perfscan/issues/852) and
+  [owner issue 864](https://github.com/jxsl13/perfscan/issues/864) record the
+  Apple M2 Pro evidence as attributed owner observations.
 - **PS6005–PS6059, PS6062–PS6079, PS6084, PS6104, and PS6112–PS6114** (accelerator and campaign verification advisories): their
   remedies require real device traces, independent processes, exact workload
   identities, topology/parity evidence, or project-specific kernels. A toy Go
