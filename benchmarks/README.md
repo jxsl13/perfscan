@@ -150,6 +150,12 @@ Rules without a pair, and why:
   [owner issue 815](https://github.com/jxsl13/perfscan/issues/815) record the
   Apple M2 Pro measurements; they are attributed owner observations, not
   locally reproduced results.
+- **PS6147** (repeated subfield offset assembly advisory): the remedy replaces
+  per-iteration bitfield arithmetic with a cache-resident pair table whose
+  payoff depends on the target's load ports, L1 residency and surrounding SIMD
+  leaf; a portable Go micro-benchmark would not reproduce that boundary.
+  [Owner issue 813](https://github.com/jxsl13/perfscan/issues/813) records the
+  Apple M2 Pro measurements as attributed owner observations.
 - **PS6005–PS6059, PS6062–PS6079, PS6084, PS6104, and PS6112–PS6114** (accelerator and campaign verification advisories): their
   remedies require real device traces, independent processes, exact workload
   identities, topology/parity evidence, or project-specific kernels. A toy Go
