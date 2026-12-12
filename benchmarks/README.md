@@ -163,6 +163,13 @@ Rules without a pair, and why:
   [owner issue 819](https://github.com/jxsl13/perfscan/issues/819) record Apple
   M2 Pro fused-leaf measurements as attributed owner observations, not locally
   reproduced results.
+- **PS6150 and PS6151** (exact-arithmetic lookup table advisories): PS6150's
+  remedy is a SIMD arithmetic reconstruction whose value depends on the target's
+  gather support, and PS6151 concerns whole-binary data placement, which an
+  isolated micro-benchmark cannot reproduce by construction.
+  [Owner issue 816](https://github.com/jxsl13/perfscan/issues/816) and
+  [owner issue 817](https://github.com/jxsl13/perfscan/issues/817) record Apple
+  M2 Pro measurements as attributed owner observations.
 - **PS6005–PS6059, PS6062–PS6079, PS6084, PS6104, and PS6112–PS6114** (accelerator and campaign verification advisories): their
   remedies require real device traces, independent processes, exact workload
   identities, topology/parity evidence, or project-specific kernels. A toy Go
