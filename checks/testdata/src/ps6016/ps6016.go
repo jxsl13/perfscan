@@ -6,6 +6,7 @@ type AmdahlFusionGate struct {
 	Hardware               string
 	Workload               string
 	ProfiledStageShare     float64
+	LeafTimeShare          float64 // fused leaf's end-to-end share (#851)
 	DispatchBefore         int
 	DispatchAfter          int
 	LeafRatios             []float64
@@ -151,6 +152,30 @@ func BenchmarkMetalDispatchFusionAmdahlDynamic(b *testing.B) {
 	}
 }
 
+// Owner issue #851: 1.16x-1.23x isolated leaf wins at a ~10% leaf share cap
+// the whole workload near 1.02x, below the frozen 1.03x gate.
+func BenchmarkMetalDispatchFusionAmdahlIssue851(b *testing.B) {
+	_ = AmdahlFusionGate{ // want "leaf median 1.2x at 10.00% share caps end-to-end gain at 1.017x.*leaf-capped Amdahl bound 1.017x cannot reach the frozen 1.03x decode gate"
+		Hardware:               "Apple M2 Pro",
+		Workload:               "TinyLlama tg64 pp64 pp512",
+		ProfiledStageShare:     0.10,
+		LeafTimeShare:          0.10,
+		DispatchBefore:         153,
+		DispatchAfter:          109,
+		LeafRatios:             []float64{1.1638, 1.2349, 1.20},
+		DecodeCandidateRatios:  []float64{1.0182, 1.035, 1.04},
+		UnchangedControlRatios: []float64{1.0, 1.005, 1.01},
+		DecodeRequiredRatio:    1.03,
+		ShortPrefillRatios:     []float64{1.00, 1.01, 1.02},
+		ShortPrefillMinimum:    0.98,
+		LongPrefillRatios:      []float64{1.00, 1.01, 1.02},
+		LongPrefillMinimum:     0.98,
+		ExactnessPassed:        true,
+	}
+}
+
+// Without a leaf share field the cap is not computed (dispatch-elimination
+// manifests record the removed stage's share, a different quantity).
 func ratios() []float64     { return nil }
 func dynamicRatio() float64 { return 0 }
 func dynamicCount() int     { return 0 }

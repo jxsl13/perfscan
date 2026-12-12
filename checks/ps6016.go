@@ -48,6 +48,11 @@ manifest containing:
 For compile-time evidence the analyzer computes:
 
   - the full-removal graph ceiling: 1/(1-stageShare);
+  - when a leaf time-share field (for example LeafTimeShare) records the fused
+    leaf's own end-to-end share, the leaf-capped whole-workload bound
+    1/((1-leafShare)+leafShare/leaf) (owner issue #851), warned when it cannot reach the frozen decode gate or
+    sits within control spread of it, where only a C-P-C/P-C-P end-to-end
+    bracket can decide;
   - observed decode median and unchanged-control max/min spread;
   - implied removed-stage fraction: 1-1/observedSpeedup; and
   - leaf-versus-end-to-end transfer.
@@ -456,7 +461,53 @@ func ps6016Audit(fields map[string]ps6016Field) (string, []string) {
 	} else if shareOK && (share <= 0 || share >= 1) {
 		warnings = append(warnings, "profiled stage share must be strictly between zero and one")
 	}
+	// Owner issue #851: discount the leaf speedup by the fused leaf's own
+	// end-to-end time share before ranking it. capped = 1/((1-s) + s/leaf)
+	// bounds the whole-workload gain the measured leaf can deliver even if it
+	// transfers perfectly. The removed-stage share above is a different
+	// quantity, so only an explicit leaf share field enables this bound.
+	if leafShare, leafShareOK := ps6016LeafShare(fields); leafShareOK && leafShare > 0 && leafShare < 1 && leafOK && len(leaf) > 0 {
+		share := leafShare
+		if leafMedian := ps6016Median(leaf); leafMedian > 0 {
+			capped := 1 / ((1 - share) + share/leafMedian)
+			summary += fmt.Sprintf("; leaf median %.4gx at %.2f%% share caps end-to-end gain at %.4gx", leafMedian, share*100, capped)
+			if decodeGateOK {
+				spread := 0.0
+				if controlsOK && len(controls) > 0 {
+					if minimum, maximum := slices.Min(controls), slices.Max(controls); minimum > 0 {
+						spread = maximum/minimum - 1
+					}
+				}
+				switch {
+				case capped < decodeGate:
+					warnings = append(warnings, fmt.Sprintf("leaf-capped Amdahl bound %.4gx cannot reach the frozen %.4gx decode gate", capped, decodeGate))
+				case capped-decodeGate <= spread:
+					warnings = append(warnings, fmt.Sprintf("leaf-capped Amdahl bound %.4gx is within control spread of the %.4gx decode gate; require a C-P-C/P-C-P end-to-end bracket", capped, decodeGate))
+				}
+			}
+		}
+	}
 	return summary, warnings
+}
+
+// ps6016LeafShareField names the fused leaf's end-to-end time share, for
+// example LeafTimeShare or LeafSharePercent.
+func ps6016LeafShareField(name string) bool {
+	return strings.Contains(name, "leaf") && strings.Contains(name, "share") && !ps6016StageShareField(name)
+}
+
+func ps6016LeafShare(fields map[string]ps6016Field) (float64, bool) {
+	for name, field := range fields {
+		if !ps6016LeafShareField(name) || !field.hasNumber {
+			continue
+		}
+		value := field.number
+		if strings.Contains(name, "percent") || strings.Contains(name, "pct") {
+			value /= 100
+		}
+		return value, true
+	}
+	return 0, false
 }
 
 func ps6016StageShare(fields map[string]ps6016Field) (float64, bool) {
