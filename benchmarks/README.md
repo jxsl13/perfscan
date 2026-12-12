@@ -141,6 +141,15 @@ Rules without a pair, and why:
   reports Apple M2 Pro medians of 892.0 ns/op looped versus 862.9 ns/op
   duplicated; these are attributed owner observations, not locally reproduced
   results.
+- **PS6145 and PS6146** (packed-byte lookup advisories): the candidate remedies
+  trade table size against loads and branches inside architecture-specific
+  SIMD leaves; whether the larger or compact table wins depends on the target's
+  L1 size, gather/widening instructions and surrounding working set, which a
+  portable Go micro-benchmark would not represent.
+  [Owner issue 806](https://github.com/jxsl13/perfscan/issues/806) and
+  [owner issue 815](https://github.com/jxsl13/perfscan/issues/815) record the
+  Apple M2 Pro measurements; they are attributed owner observations, not
+  locally reproduced results.
 - **PS6005–PS6059, PS6062–PS6079, PS6084, PS6104, and PS6112–PS6114** (accelerator and campaign verification advisories): their
   remedies require real device traces, independent processes, exact workload
   identities, topology/parity evidence, or project-specific kernels. A toy Go
