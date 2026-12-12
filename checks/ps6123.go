@@ -688,7 +688,9 @@ func ps6123FlowPath(pass *analysis.Pass, flow *ps6122Flow, start, target *cfg.Bl
 
 func ps6123StableFor(pass *analysis.Pass, loop *ast.ForStmt) bool {
 	init, ok := loop.Init.(*ast.AssignStmt)
-	if !ok || len(init.Lhs) != 1 {
+	// An omitted condition carries no stable repetition proof; reject it
+	// conservatively instead of walking a nil expression (#1020).
+	if !ok || len(init.Lhs) != 1 || loop.Cond == nil {
 		return false
 	}
 	indexObject := ps6114ExprObject(pass, init.Lhs[0])

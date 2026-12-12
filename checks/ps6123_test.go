@@ -35,6 +35,12 @@ func TestPS6123ValueVersionsNestedSelectsAndUniformGuard(t *testing.T) {
 		{"deferredCaller", "", `func hot(src []V){for i:=range src{defer func(){_=erf(src[i])}()}}`, 0},
 		{"partialMaskGuard", `lanes:=small.ToInt64x2();if lanes.GetElem(0)!=0{return erfSmall}`, `func hot(dst,src []V){for i:=range src{dst[i]=erf(src[i])}}`, 2},
 		{"anyLaneGuard", `lanes:=small.ToInt64x2();if lanes.GetElem(0)!=0||lanes.GetElem(1)!=0{return erfSmall}`, `func hot(dst,src []V){for i:=range src{dst[i]=erf(src[i])}}`, 2},
+		// #1020: omitted loop conditions must be rejected conservatively, never panic.
+		{"omittedConditionWithPost", "", `func hot(dst,src []V){for i:=0;;i++{if i>=len(src){return};dst[i]=erf(src[i])}}`, 0},
+		{"omittedConditionWithoutPost", "", `func hot(dst,src []V){for i:=0;;{if i>=len(src){return};dst[i]=erf(src[i]);i++}}`, 0},
+		{"omittedConditionNoInit", "", `func hot(dst,src []V){i:=0;for ;;i++{if i>=len(src){return};dst[i]=erf(src[i])}}`, 0},
+		{"omittedConditionUnreachableCall", "", `func hot(dst,src []V){for i:=0;;i++{if i>=len(src){return};if false{dst[i]=erf(src[i])}}}`, 0},
+		{"omittedConditionBareFor", "", `func hot(dst,src []V){i:=0;for{if i>=len(src){return};dst[i]=erf(src[i]);i++}}`, 0},
 		{"wrongArmGuard", `lanes:=small.ToInt64x2();if lanes.GetElem(0)!=0&&lanes.GetElem(1)!=0{return y}`, `func hot(dst,src []V){for i:=range src{dst[i]=erf(src[i])}}`, 2},
 	}
 	for _, tc := range cases {
