@@ -177,6 +177,13 @@ Rules without a pair, and why:
   [owner issue 845](https://github.com/jxsl13/perfscan/issues/845) and
   [owner issue 846](https://github.com/jxsl13/perfscan/issues/846) record Apple
   M2 Pro measurements as attributed owner observations.
+- **PS6154 and PS6155** (ARM64 packed-header expansion advisories): the
+  remedies rewrite hand-written vector assembly (bulk header decode, VTBL plus
+  per-lane shifts) whose value depends on the target core; a portable Go
+  benchmark cannot express either form.
+  [Owner issue 841](https://github.com/jxsl13/perfscan/issues/841) and
+  [owner issue 842](https://github.com/jxsl13/perfscan/issues/842) record Apple
+  M2 Pro measurements as attributed owner observations.
 - **PS6005–PS6059, PS6062–PS6079, PS6084, PS6104, and PS6112–PS6114** (accelerator and campaign verification advisories): their
   remedies require real device traces, independent processes, exact workload
   identities, topology/parity evidence, or project-specific kernels. A toy Go
