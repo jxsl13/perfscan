@@ -1,0 +1,59 @@
+#include "textflag.h"
+
+TEXT ·insert(SB), NOSPLIT, $0-32
+ MOVD dst+0(FP), R0
+ MOVD lo+8(FP), R1
+ MOVD hi+16(FP), R2
+ MOVD n+24(FP), R3
+ VMOVI $48, V30.B16
+loop:
+ VLD1.P 16(R1), [V4.B16]
+ VLD1.P 16(R2), [V5.B16]
+ VUSHR $2, V5.B16, V5.B16
+ VBIT V30.B16, V5.B16, V4.B16
+ VST1.P [V4.B16], 16(R0)
+ SUBS $1, R3, R3
+ BNE loop
+ RET
+
+TEXT ·maskChanges(SB), NOSPLIT, $0-32
+ MOVD dst+0(FP), R0
+ MOVD lo+8(FP), R1
+ MOVD hi+16(FP), R2
+ MOVD n+24(FP), R3
+loop:
+ VLD1.P 16(R1), [V4.B16]
+ VLD1.P 16(R2), [V5.B16]
+ VLD1.P 16(R2), [V30.B16]
+ VBIT V30.B16, V5.B16, V4.B16
+ VST1.P [V4.B16], 16(R0)
+ SUBS $1, R3, R3
+ BNE loop
+ RET
+
+TEXT ·outsideLoop(SB), NOSPLIT, $0-24
+ MOVD dst+0(FP), R0
+ MOVD lo+8(FP), R1
+ MOVD hi+16(FP), R2
+ VMOVI $48, V30.B16
+ VLD1 (R1), [V4.B16]
+ VLD1 (R2), [V5.B16]
+ VBIT V30.B16, V5.B16, V4.B16
+ VST1 [V4.B16], (R0)
+ RET
+
+TEXT ·andOr(SB), NOSPLIT, $0-32
+ MOVD dst+0(FP), R0
+ MOVD lo+8(FP), R1
+ MOVD hi+16(FP), R2
+ MOVD n+24(FP), R3
+ VMOVI $48, V30.B16
+loop:
+ VLD1.P 16(R1), [V4.B16]
+ VLD1.P 16(R2), [V5.B16]
+ VAND V30.B16, V5.B16, V5.B16
+ VORR V5.B16, V4.B16, V4.B16
+ VST1.P [V4.B16], 16(R0)
+ SUBS $1, R3, R3
+ BNE loop
+ RET

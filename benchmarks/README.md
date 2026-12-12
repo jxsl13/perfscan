@@ -170,6 +170,13 @@ Rules without a pair, and why:
   [Owner issue 816](https://github.com/jxsl13/perfscan/issues/816) and
   [owner issue 817](https://github.com/jxsl13/perfscan/issues/817) record Apple
   M2 Pro measurements as attributed owner observations.
+- **PS6152 and PS6153** (ARM64 VBIT and structured-load schedule advisories):
+  both compare instruction schedules whose cost is a property of the target
+  core's execution ports and load pipeline; a portable Go benchmark cannot
+  express either form. [Owner issue 844](https://github.com/jxsl13/perfscan/issues/844),
+  [owner issue 845](https://github.com/jxsl13/perfscan/issues/845) and
+  [owner issue 846](https://github.com/jxsl13/perfscan/issues/846) record Apple
+  M2 Pro measurements as attributed owner observations.
 - **PS6005–PS6059, PS6062–PS6079, PS6084, PS6104, and PS6112–PS6114** (accelerator and campaign verification advisories): their
   remedies require real device traces, independent processes, exact workload
   identities, topology/parity evidence, or project-specific kernels. A toy Go

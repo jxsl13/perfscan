@@ -9,7 +9,7 @@ Every check has a stable PS-prefixed ID and a fix level:
 reporting and fixing: `perfscan -fix` applies exactly the reported
 checks' fixes.
 
-**442 checks total** — **265 with a bit-identical auto-fix**, 177 advisory. By fix level: **246 L1** (idiomatic), **124 L2** (structured), **72 L3** (aggressive).
+**444 checks total** — **265 with a bit-identical auto-fix**, 179 advisory. By fix level: **246 L1** (idiomatic), **124 L2** (structured), **74 L3** (aggressive).
 
 | ID | Category | Level | Auto-fix | Title |
 |----|----------|-------|----------|-------|
@@ -454,4 +454,6 @@ checks' fixes.
 | [PS6149](PS6149.md) | verify | L3 |  | a row dot decodes affine 4-bit weights in scalar code |
 | [PS6150](PS6150.md) | verify | L3 |  | a nested hot loop reads a lookup table that is exact integer arithmetic |
 | [PS6151](PS6151.md) | verify | L3 |  | a package-level arithmetic lookup table adds writable global data read from a loop |
+| [PS6152](PS6152.md) | verify | L3 |  | an ARM64 assembly loop merges with VBIT under a loop-invariant mask |
+| [PS6153](PS6153.md) | verify | L3 |  | an ARM64 loop feeds single-consumer FMLAs from one multi-register LD1 |
 | [PS7001](PS7001.md) | offload | L3 |  | a serial-K GPU reduction kernel (one thread per row, no SIMD-group reduction) leaves lanes idle at M=1 |
