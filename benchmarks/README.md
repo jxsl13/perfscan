@@ -134,6 +134,13 @@ Rules without a pair, and why:
   release-tagged Go 1.27 ARM64 NEON kernel at 1.518x (2,048 elements) down to a
   neutral memory-bound control; these are attributed owner observations on an
   assembly kernel, not locally reproduced results.
+- **PS6144** (ARM64 tiny fixed-trip assembly loop advisory): the remedy is a
+  hand edit of target assembly whose payoff depends on the decoder, branch
+  predictor and instruction cache of the target core; a portable Go benchmark
+  cannot express it. [Owner issue 805](https://github.com/jxsl13/perfscan/issues/805)
+  reports Apple M2 Pro medians of 892.0 ns/op looped versus 862.9 ns/op
+  duplicated; these are attributed owner observations, not locally reproduced
+  results.
 - **PS6005–PS6059, PS6062–PS6079, PS6084, PS6104, and PS6112–PS6114** (accelerator and campaign verification advisories): their
   remedies require real device traces, independent processes, exact workload
   identities, topology/parity evidence, or project-specific kernels. A toy Go

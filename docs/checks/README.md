@@ -9,7 +9,7 @@ Every check has a stable PS-prefixed ID and a fix level:
 reporting and fixing: `perfscan -fix` applies exactly the reported
 checks' fixes.
 
-**434 checks total** — **265 with a bit-identical auto-fix**, 169 advisory. By fix level: **246 L1** (idiomatic), **124 L2** (structured), **64 L3** (aggressive).
+**435 checks total** — **265 with a bit-identical auto-fix**, 170 advisory. By fix level: **246 L1** (idiomatic), **124 L2** (structured), **65 L3** (aggressive).
 
 | ID | Category | Level | Auto-fix | Title |
 |----|----------|-------|----------|-------|
@@ -446,4 +446,5 @@ checks' fixes.
 | [PS6141](PS6141.md) | verify | L3 |  | fresh activation packing immediately feeds one dot boundary without visible amortization |
 | [PS6142](PS6142.md) | verify | L3 |  | a loop-carried two-product float sum leaves the FMA addend to the compiler |
 | [PS6143](PS6143.md) | verify | L3 |  | a bitwise floating-point Abs kernel quiets NaNs without release scoping |
+| [PS6144](PS6144.md) | verify | L3 |  | an ARM64 assembly loop runs a literal two-to-four trip count |
 | [PS7001](PS7001.md) | offload | L3 |  | a serial-K GPU reduction kernel (one thread per row, no SIMD-group reduction) leaves lanes idle at M=1 |
