@@ -9,7 +9,7 @@ Every check has a stable PS-prefixed ID and a fix level:
 reporting and fixing: `perfscan -fix` applies exactly the reported
 checks' fixes.
 
-**449 checks total** — **265 with a bit-identical auto-fix**, 184 advisory. By fix level: **246 L1** (idiomatic), **124 L2** (structured), **79 L3** (aggressive).
+**452 checks total** — **265 with a bit-identical auto-fix**, 187 advisory. By fix level: **246 L1** (idiomatic), **124 L2** (structured), **82 L3** (aggressive).
 
 | ID | Category | Level | Auto-fix | Title |
 |----|----------|-------|----------|-------|
@@ -461,4 +461,7 @@ checks' fixes.
 | [PS6156](PS6156.md) | verify | L3 |  | a GPU backend compiles shader source at runtime with no offline artifact path |
 | [PS6157](PS6157.md) | verify | L3 |  | a GPU kernel forces full loop unrolling without shape evidence |
 | [PS6158](PS6158.md) | verify | L3 |  | a Metal kernel stages int8 activations without a packed integer-dot primitive |
+| [PS6159](PS6159.md) | verify | L3 |  | every GPU lane computes a full output vector that only lane 0 writes |
+| [PS6160](PS6160.md) | verify | L3 |  | two GPU kernels hand per-group partials through device memory |
+| [PS6161](PS6161.md) | verify | L3 |  | a GPU kernel re-reads the same read-only device elements after a barrier |
 | [PS7001](PS7001.md) | offload | L3 |  | a serial-K GPU reduction kernel (one thread per row, no SIMD-group reduction) leaves lanes idle at M=1 |

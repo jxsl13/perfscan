@@ -192,6 +192,14 @@ Rules without a pair, and why:
   [owner issue 852](https://github.com/jxsl13/perfscan/issues/852) and
   [owner issue 864](https://github.com/jxsl13/perfscan/issues/864) record the
   Apple M2 Pro evidence as attributed owner observations.
+- **PS6159, PS6160 and PS6161** (GPU kernel structure advisories): lane-owned
+  outputs, threadgroup-local fusion and register retention across barriers are
+  shader rewrites measured with device timestamps inside one command buffer;
+  a portable Go micro-benchmark cannot represent them.
+  [Owner issue 857](https://github.com/jxsl13/perfscan/issues/857),
+  [owner issue 858](https://github.com/jxsl13/perfscan/issues/858) and
+  [owner issue 860](https://github.com/jxsl13/perfscan/issues/860) record the
+  Apple M2 Pro evidence as attributed owner observations.
 - **PS6005–PS6059, PS6062–PS6079, PS6084, PS6104, and PS6112–PS6114** (accelerator and campaign verification advisories): their
   remedies require real device traces, independent processes, exact workload
   identities, topology/parity evidence, or project-specific kernels. A toy Go
